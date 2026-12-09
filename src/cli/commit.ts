@@ -1,6 +1,6 @@
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
-import { Command, Flag } from "effect/unstable/cli";
+import { Command, Flag } from "effect/cli";
 import pc from "picocolors";
 
 import { commitConsumer } from "../registry-transition.ts";
@@ -9,7 +9,7 @@ import { resolveStashedMutationForce } from "./confirm.ts";
 export const commitCommand = Command.make(
   "commit",
   {
-    force: Flag.boolean("force").pipe(
+    force: Flag.Boolean("force").pipe(
       Flag.withDefault(false),
       Flag.withDescription("discard a stash before committing dependency versions"),
     ),

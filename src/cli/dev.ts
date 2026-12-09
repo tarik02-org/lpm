@@ -1,7 +1,7 @@
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
-import { Argument, Command, Flag } from "effect/unstable/cli";
+import { Argument, Command, Flag } from "effect/cli";
 import pc from "picocolors";
 
 import { devPackages } from "../dev.ts";
@@ -12,8 +12,8 @@ import { resolveStashedMutationForce } from "./confirm.ts";
 export const devCommand = Command.make(
   "dev",
   {
-    packageNames: Argument.string("package").pipe(Argument.variadic()),
-    force: Flag.boolean("force").pipe(
+    packageNames: Argument.String("package").pipe(Argument.variadic()),
+    force: Flag.Boolean("force").pipe(
       Flag.withDefault(false),
       Flag.withDescription("discard a stash before watching packages"),
     ),
