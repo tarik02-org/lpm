@@ -3,8 +3,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import { parse, type ParseError } from "jsonc-parser";
-import { ChildProcess } from "effect/unstable/process";
-import { ChildProcessSpawner } from "effect/unstable/process/ChildProcessSpawner";
+import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 import {
   AmbiguousPackageManagerError,
@@ -143,7 +142,7 @@ const readInstalledVersion = Effect.fn("PackageManager.readVersion")(function* (
   consumerRoot: AbsolutePath,
   kind: PackageManagerKind,
 ) {
-  const processSpawner = yield* ChildProcessSpawner;
+  const processSpawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const output = yield* processSpawner
     .string(
       ChildProcess.make(kind, ["--version"], {

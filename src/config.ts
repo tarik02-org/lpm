@@ -32,7 +32,7 @@ export class LpmConfig extends Context.Service<
 const loadLpmDirectory = Effect.fn("LpmConfig.loadDirectory")(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const xdgConfigHome = yield* Config.string("XDG_CONFIG_HOME").pipe(
+  const xdgConfigHome = yield* Config.String("XDG_CONFIG_HOME").pipe(
     Config.option,
     Effect.catchTag("ConfigError", (cause) => Effect.fail(new LpmConfigLocationError({ cause }))),
   );
@@ -45,7 +45,7 @@ const loadLpmDirectory = Effect.fn("LpmConfig.loadDirectory")(function* () {
   ) {
     configHome = xdgConfigHome.value;
   } else {
-    const home = yield* Config.string("HOME").pipe(
+    const home = yield* Config.String("HOME").pipe(
       Effect.catchTag("ConfigError", (cause) => Effect.fail(new LpmConfigLocationError({ cause }))),
     );
     if (home.length === 0) {

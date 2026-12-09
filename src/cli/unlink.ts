@@ -1,6 +1,6 @@
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
-import { Argument, Command, Flag } from "effect/unstable/cli";
+import { Argument, Command, Flag } from "effect/cli";
 import pc from "picocolors";
 
 import { InvalidPackageNameError, InvalidUnlinkSelectionError } from "../error.ts";
@@ -13,12 +13,12 @@ import { selectMany } from "./multi-select.ts";
 export const unlinkCommand = Command.make(
   "unlink",
   {
-    packageNames: Argument.string("package").pipe(Argument.variadic()),
-    all: Flag.boolean("all").pipe(
+    packageNames: Argument.String("package").pipe(Argument.variadic()),
+    all: Flag.Boolean("all").pipe(
       Flag.withDefault(false),
       Flag.withDescription("unlink every package in this consumer"),
     ),
-    force: Flag.boolean("force").pipe(
+    force: Flag.Boolean("force").pipe(
       Flag.withDefault(false),
       Flag.withDescription("discard a stash before unlinking packages"),
     ),

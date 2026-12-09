@@ -1,6 +1,6 @@
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
-import { Argument, Command, Flag } from "effect/unstable/cli";
+import { Argument, Command, Flag } from "effect/cli";
 import pc from "picocolors";
 
 import { PackageRootRequiredError } from "../error.ts";
@@ -10,12 +10,12 @@ import { resolveStashedMutationForce } from "./confirm.ts";
 export const linkCommand = Command.make(
   "link",
   {
-    packageRoots: Argument.string("package-root").pipe(Argument.variadic()),
-    verbatim: Flag.boolean("verbatim").pipe(
+    packageRoots: Argument.String("package-root").pipe(Argument.variadic()),
+    verbatim: Flag.Boolean("verbatim").pipe(
       Flag.withDefault(false),
       Flag.withDescription("keep the materialized package.json unchanged"),
     ),
-    force: Flag.boolean("force").pipe(
+    force: Flag.Boolean("force").pipe(
       Flag.withDefault(false),
       Flag.withDescription("discard a stash before linking packages"),
     ),

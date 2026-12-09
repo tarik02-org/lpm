@@ -1,6 +1,6 @@
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
-import { Command } from "effect/unstable/cli";
+import { Command } from "effect/cli";
 import pc from "picocolors";
 
 import { stashConsumer } from "../registry-transition.ts";

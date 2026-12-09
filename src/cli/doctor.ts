@@ -1,6 +1,6 @@
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
-import { Command, Flag } from "effect/unstable/cli";
+import { Command, Flag } from "effect/cli";
 import pc from "picocolors";
 
 import { diagnoseConsumer, repairConsumer, type DoctorIssue } from "../doctor.ts";
@@ -35,7 +35,7 @@ const printIssues = Effect.fn("DoctorCommand.printIssues")(function* (
 export const doctorCommand = Command.make(
   "doctor",
   {
-    fix: Flag.boolean("fix").pipe(
+    fix: Flag.Boolean("fix").pipe(
       Flag.withDefault(false),
       Flag.withDescription("rebuild materializations and managed package-manager configuration"),
     ),

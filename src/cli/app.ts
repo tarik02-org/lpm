@@ -1,4 +1,4 @@
-import { Command } from "effect/unstable/cli";
+import { Command } from "effect/cli";
 
 import { commitCommand } from "./commit.ts";
 import { devCommand } from "./dev.ts";

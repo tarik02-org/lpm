@@ -1,6 +1,5 @@
 import * as Effect from "effect/Effect";
-import { ChildProcess } from "effect/unstable/process";
-import { ChildProcessSpawner } from "effect/unstable/process/ChildProcessSpawner";
+import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 import { PackageManagerInstallError } from "../error.ts";
 import type { AbsolutePath } from "../package/schema.ts";
@@ -8,7 +7,7 @@ import type { DetectedPackageManager } from "./schema.ts";
 
 export const installConsumerDependencies = Effect.fn("PackageManager.installConsumerDependencies")(
   function* (consumerRoot: AbsolutePath, manager: DetectedPackageManager) {
-    const processSpawner = yield* ChildProcessSpawner;
+    const processSpawner = yield* ChildProcessSpawner.ChildProcessSpawner;
     const exitCode = yield* processSpawner
       .exitCode(
         ChildProcess.make(manager.kind, ["install"], {
